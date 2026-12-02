@@ -1,0 +1,105 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run FakeStore API tests",
+			"type": "shell",
+			"command": "npx.cmd",
+			"args": [
+				"playwright",
+				"test",
+				"tests/api/",
+				"--project=chromium"
+			],
+			"group": "test",
+			"problemMatcher": []
+		},
+		{
+			"label": "Run OpenCart database E2E test",
+			"type": "shell",
+			"command": "npx.cmd",
+			"args": [
+				"playwright",
+				"test",
+				"tests/db/opencart-customer-e2e.spec.ts",
+				"--project=chromium"
+			],
+			"group": "test",
+			"problemMatcher": []
+		},
+		{
+			"label": "Run master Chromium Playwright tests",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"playwright",
+				"test",
+				"tests/web/user-registration.spec.ts",
+				"tests/web/valid-login.spec.ts",
+				"tests/web/invalid-login.spec.ts",
+				"tests/web/logout.spec.ts",
+				"tests/web/product-search.spec.ts",
+				"tests/web/add-product-to-cart.spec.ts",
+				"tests/web/end-to-end-shopping.spec.ts",
+				"tests/web/login-data-driven.spec.ts",
+				"--project=chromium",
+				"--grep",
+				"@master"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run master Chromium suite quoted",
+			"type": "shell",
+			"command": "npx playwright test tests/web/user-registration.spec.ts tests/web/valid-login.spec.ts tests/web/invalid-login.spec.ts tests/web/logout.spec.ts tests/web/product-search.spec.ts tests/web/add-product-to-cart.spec.ts tests/web/end-to-end-shopping.spec.ts tests/web/login-data-driven.spec.ts --project=chromium --grep '@master'",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run master-tagged Chromium Playwright tests",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"playwright",
+				"test",
+				"tests/web/user-registration.spec.ts",
+				"tests/web/valid-login.spec.ts",
+				"tests/web/invalid-login.spec.ts",
+				"tests/web/logout.spec.ts",
+				"tests/web/product-search.spec.ts",
+				"tests/web/add-product-to-cart.spec.ts",
+				"tests/web/end-to-end-shopping.spec.ts",
+				"tests/web/login-data-driven.spec.ts",
+				"--project=chromium",
+				"--grep",
+				"@master"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run master-tagged Chromium Playwright tests quoted",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"playwright",
+				"test",
+				"tests/web/user-registration.spec.ts",
+				"tests/web/valid-login.spec.ts",
+				"tests/web/invalid-login.spec.ts",
+				"tests/web/logout.spec.ts",
+				"tests/web/product-search.spec.ts",
+				"tests/web/add-product-to-cart.spec.ts",
+				"tests/web/end-to-end-shopping.spec.ts",
+				"tests/web/login-data-driven.spec.ts",
+				"--project=chromium",
+				"--grep",
+				"'@master'"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
